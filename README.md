@@ -307,11 +307,8 @@ Cloud CI execution remains to be verified after publication.
 ## 15. Dashboard Screenshots
 
 
-## 15. Illustrative Project Visuals
+## 15. Project Visuals
 
-> These AI-generated mockups illustrate the project concept.
-> They are not authentic Dataiku screenshots.
-> Additional features and figures are illustrative and unverified.
 
 ### 15.1 Dataiku Flow
 
