@@ -1,0 +1,66 @@
+name: Banking Risk Analytics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    name: Python Risk Engine Validation
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Check Python environment
+        run: |
+          python --version
+          python -m pytest --version
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile src/risk_engine.py
+          python -m py_compile tests/test_risk_engine.py
+          python -m py_compile scripts/generate_data.py
+          python -m py_compile scripts/check_quality.py
+          python -m py_compile backups/webapp/banking_risk_simulator_v3.py
+
+      - name: Run automated risk tests
+        run: |
+          mkdir -p logs
+          python -m pytest tests/ -v --junitxml=logs/test_report.xml
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: risk-test-report-python-${{ matrix.python-version }}
+          path: logs/test_report.xml
+
+      - name: Final validation
+        run: |
+          echo "BANKING RISK ANALYTICS V3"
+          echo "CI VALIDATION : SUCCESS"

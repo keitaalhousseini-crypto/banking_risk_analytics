@@ -1,0 +1,66 @@
+
+# ==========================================
+# BANKING RISK ANALYTICS V3
+# Git exclusions
+# ==========================================
+
+# Environnements Python
+.venv/
+.venv_backup_*/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Configuration locale
+.vscode/
+.idea/
+
+# Informations confidentielles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Logs temporaires
+*.log
+
+# Rapports generes automatiquement
+logs/test_report.txt
+logs/test_report.xml
+
+# Notebooks temporaires
+.ipynb_checkpoints/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.swp
+
+# Distribution Python
+build/
+dist/
+*.egg-info/
+
+# Archives locales
+archives/
+
+# Anciennes sauvegardes
+backups/banking_risk_simulator_v2.py
+backups/risk_engine_dataiku_20261229_123213.py
+webapp/banking_risk_simulator_backup.py
+
